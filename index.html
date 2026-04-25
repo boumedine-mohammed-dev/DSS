@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>CINEPHILE - Filmography Archive</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                "colors": {
+                    "surface-container-highest": "#353535",
+                    "surface-bright": "#393939",
+                    "on-tertiary": "#303030",
+                    "inverse-primary": "#c0000c",
+                    "on-tertiary-container": "#fbf8f8",
+                    "primary-container": "#e50914",
+                    "on-primary-fixed": "#410001",
+                    "tertiary-fixed-dim": "#c8c6c6",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "inverse-surface": "#e2e2e2",
+                    "on-primary-fixed-variant": "#930007",
+                    "inverse-on-surface": "#303030",
+                    "on-surface": "#e2e2e2",
+                    "outline-variant": "#5e3f3b",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "error-container": "#93000a",
+                    "surface": "#131313",
+                    "secondary-container": "#474746",
+                    "on-surface-variant": "#e9bcb6",
+                    "background": "#131313",
+                    "on-error-container": "#ffdad6",
+                    "tertiary": "#c8c6c6",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "primary": "#ffb4aa",
+                    "surface-container": "#1f1f1f",
+                    "primary-fixed-dim": "#ffb4aa",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "surface-container-lowest": "#0e0e0e",
+                    "primary-fixed": "#ffdad5",
+                    "surface-variant": "#353535",
+                    "error": "#ffb4ab",
+                    "on-secondary-container": "#b7b5b4",
+                    "secondary": "#c8c6c5",
+                    "on-background": "#e2e2e2",
+                    "on-secondary": "#313030",
+                    "on-primary-container": "#fff7f6",
+                    "secondary-fixed": "#e5e2e1",
+                    "outline": "#af8782",
+                    "on-error": "#690005",
+                    "surface-dim": "#131313",
+                    "surface-container-high": "#2a2a2a",
+                    "on-secondary-fixed-variant": "#474746",
+                    "tertiary-container": "#737272",
+                    "on-primary": "#690003",
+                    "surface-container-low": "#1b1b1b",
+                    "tertiary-fixed": "#e4e2e1",
+                    "surface-tint": "#ffb4aa"
+                },
+                "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+                },
+                "spacing": {
+                    "unit": "8px",
+                    "container-max": "1440px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "gutter": "24px"
+                },
+                "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-md": ["Be Vietnam Pro"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Be Vietnam Pro"],
+                    "display-xl": ["Be Vietnam Pro"],
+                    "body-md": ["Inter"]
+                },
+                "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                }
+              },
+            },
+          }
+        </script>
+    <style>
+        .glass-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .poster-zoom:hover img {
+            transform: scale(1.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(45, 45, 45, 1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #131313;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #353535;
+            border-radius: 10px;
+        }
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+        .toast {
+            background: #1f1f1f;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            pointer-events: auto;
+            animation: slideIn 0.3s ease forwards;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .hidden-modal {
+            display: none !important;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #1f1f1f 25%, #2a2a2a 50%, #1f1f1f 75%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-black text-on-surface font-body-md min-h-screen selection:bg-primary-container selection:text-white">
+    <!-- TopNavBar -->
+    <header class="fixed top-0 w-full z-50 border-b border-white/10 bg-black/60 backdrop-blur-xl shadow-2xl">
+        <div class="flex justify-between items-center h-20 px-12 max-w-full">
+            <div class="flex items-center gap-12">
+                <span class="text-2xl font-black text-red-600 tracking-tighter font-headline-lg">CINEPHILE</span>
+
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="relative hidden md:block">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 text-sm">search</span>
+                    <input id="searchInput" class="bg-surface-container border border-white/10 rounded-lg pl-10 pr-4 py-2 text-sm focus:outline-none focus:border-primary-container w-64 transition-all" placeholder="Title, Director" type="text"/>
+                </div>
+                <button id="addMovieBtn" class="bg-primary-container text-white px-6 py-2.5 font-bold uppercase text-xs tracking-widest active:scale-95 duration-200 hover:brightness-110">
+                    Add Movie
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-32 pb-24 px-12 max-w-[1440px] mx-auto min-h-screen">
+        <!-- Filter Bar -->
+        <section class="mb-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div>
+                <h1 class="font-headline-lg text-white mb-2">Filmography Archive</h1>
+                <p class="text-zinc-500 font-label-md">Curating <span id="totalCount">0</span> cinematic masterpieces</p>
+            </div>
+            <div class="flex gap-4 w-full md:w-auto">
+                <div class="relative group">
+                    <select id="genreFilter" class="appearance-none bg-surface-container border border-white/5 rounded-lg px-6 py-3 pr-12 text-sm text-zinc-300 focus:outline-none focus:ring-1 focus:ring-primary-container w-full md:w-44 cursor-pointer">
+                        <option value="">All Genres</option>
+                        <option>Action</option>
+                        <option>Adventure</option>
+                        <option>Animation</option>
+                        <option>Comedy</option>
+                        <option>Crime</option>
+                        <option>Documentary</option>
+                        <option>Drama</option>
+                        <option>Fantasy</option>
+                        <option>Horror</option>
+                        <option>Mystery</option>
+                        <option>Romance</option>
+                        <option>Sci-Fi</option>
+                        <option>Thriller</option>
+                        <option>Western</option>
+                    </select>
+                </div>
+                <div class="relative group">
+                    <select id="sortFilter" class="appearance-none bg-surface-container border border-white/5 rounded-lg px-6 py-3 pr-12 text-sm text-zinc-300 focus:outline-none focus:ring-1 focus:ring-primary-container w-full md:w-44 cursor-pointer">
+                        <option value="year-desc">Release Year (Newest)</option>
+                        <option value="year-asc">Release Year (Oldest)</option>
+                        <option value="rating-desc">Highest Rated</option>
+                        <option value="title-asc">Title A-Z</option>
+                    </select>
+                   
+                </div>
+            </div>
+        </section>
+
+        <!-- Movie Grid -->
+        <section id="moviesGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
+            <!-- Movie cards will be injected here -->
+        </section>
+
+        <!-- Empty State (Placeholder, controlled by JS) -->
+        <section id="emptyState" class="hidden relative flex flex-col items-center justify-center min-h-[512px] text-center">
+            <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(229,9,20,0.08)_0%,transparent_70%)]"></div>
+            <div class="mb-8 w-24 h-24 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center shadow-2xl">
+                <span class="material-symbols-outlined text-red-600 text-5xl">movie</span>
+            </div>
+            <h1 class="font-headline-lg text-white mb-4 tracking-tight">No movies found</h1>
+            <p class="font-body-lg text-zinc-400 max-w-md mb-10">
+                Start your archive by adding your first movie. Catalog your collection and build your personal theater library.
+            </p>
+            <button onclick="document.getElementById('addMovieBtn').click()" class="bg-primary-container text-white font-label-md px-10 py-4 rounded-lg hover:scale-105 active:scale-95 transition-all duration-300 shadow-[0_0_20px_rgba(229,9,20,0.3)]">
+                Add Movie
+            </button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center w-full py-12 px-12 border-t border-zinc-900 bg-black flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex flex-col items-center md:items-start gap-2">
+            <span class="text-lg font-bold text-zinc-200">CINEPHILE</span>
+            <p class="font-be-vietnam-pro text-xs text-zinc-600">© 2024 CINEPHILE ARCHIVE. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <!-- ADD / EDIT MODAL -->
+    <div id="movieModal" class="hidden-modal fixed inset-0 z-[60] flex items-center justify-center px-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeModal(document.getElementById('movieModal'))"></div>
+        <div class="relative w-full max-w-2xl glass-panel rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden">
+            <div class="p-8 border-b border-white/10 flex justify-between items-center">
+                <div>
+                    <h2 id="modalTitle" class="font-headline-lg text-headline-md text-white uppercase tracking-tight">Add New Masterpiece</h2>
+                    <p class="text-zinc-500 font-body-md text-sm">Enter the cinematic metadata for the archive.</p>
+                </div>
+                <button onclick="closeModal(document.getElementById('movieModal'))" class="material-symbols-outlined text-zinc-500 hover:text-white transition-colors">close</button>
+            </div>
+            <form id="movieForm" class="p-8 space-y-6 max-h-[716px] overflow-y-auto custom-scrollbar">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="col-span-full">
+                        <label class="block font-label-md text-zinc-400 mb-2 uppercase text-[10px] tracking-widest">Movie Title</label>
+                        <input id="fieldTitle" class="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all placeholder:text-zinc-700" placeholder="e.g. Interstellar" type="text" required/>
+                        <div class="text-red-600 text-[10px] mt-1 hidden" id="error-title"></div>
+                    </div>
+                    <div>
+                        <label class="block font-label-md text-zinc-400 mb-2 uppercase text-[10px] tracking-widest">Release Year</label>
+                        <input id="fieldYear" class="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all placeholder:text-zinc-700" placeholder="YYYY" type="number" required/>
+                        <div class="text-red-600 text-[10px] mt-1 hidden" id="error-year"></div>
+                    </div>
+                    <div>
+                        <label class="block font-label-md text-zinc-400 mb-2 uppercase text-[10px] tracking-widest">Director</label>
+                        <input id="fieldDirector" class="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all placeholder:text-zinc-700" placeholder="e.g. Christopher Nolan" type="text" required/>
+                        <div class="text-red-600 text-[10px] mt-1 hidden" id="error-director"></div>
+                    </div>
+                    <div>
+                        <label class="block font-label-md text-zinc-400 mb-2 uppercase text-[10px] tracking-widest">Genre</label>
+                        <div class="relative">
+                            <select id="fieldGenre" class="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-red-600 appearance-none transition-all" required>
+                                <option disabled selected value="">Select Genre</option>
+                                <option value="Action">Action</option>
+                                <option value="Adventure">Adventure</option>
+                                <option value="Animation">Animation</option>
+                                <option value="Comedy">Comedy</option>
+                                <option value="Crime">Crime</option>
+                                <option value="Documentary">Documentary</option>
+                                <option value="Drama">Drama</option>
+                                <option value="Fantasy">Fantasy</option>
+                                <option value="Horror">Horror</option>
+                                <option value="Mystery">Mystery</option>
+                                <option value="Romance">Romance</option>
+                                <option value="Sci-Fi">Sci-Fi</option>
+                                <option value="Thriller">Thriller</option>
+                                <option value="Western">Western</option>
+                            </select>
+                        </div>
+                        <div class="text-red-600 text-[10px] mt-1 hidden" id="error-genre"></div>
+                    </div>
+                    <div>
+                        <label class="block font-label-md text-zinc-400 mb-2 uppercase text-[10px] tracking-widest">Rating (1-10)</label>
+                        <input id="fieldRating" class="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all placeholder:text-zinc-700" max="10" min="1" placeholder="9.5" step="0.1" type="number" required/>
+                        <div class="text-red-600 text-[10px] mt-1 hidden" id="error-rating"></div>
+                    </div>
+                    <div class="col-span-full">
+                        <label class="block font-label-md text-zinc-400 mb-2 uppercase text-[10px] tracking-widest">Description</label>
+                        <textarea id="fieldDescription" class="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all placeholder:text-zinc-700 resize-none" placeholder="Briefly describe the cinematic vision..." rows="4"></textarea>
+                    </div>
+                    <div class="col-span-full">
+                        <label class="block font-label-md text-zinc-400 mb-2 uppercase text-[10px] tracking-widest">Poster Image URL</label>
+                        <input id="imageUrl" class="w-full bg-zinc-900/50 border border-zinc-800 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all placeholder:text-zinc-700" placeholder="https://..." type="url"/>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-4 pt-4">
+                    <button type="button" onclick="closeModal(document.getElementById('movieModal'))" class="px-8 py-3 font-label-md text-zinc-400 hover:text-white transition-colors rounded-lg">Cancel</button>
+                    <button type="submit" class="bg-primary-container text-white px-10 py-3 font-label-md rounded-lg hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-red-600/20">Save Movie</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div id="confirmModal" class="hidden-modal fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-panel w-full max-w-lg rounded-xl shadow-2xl overflow-hidden">
+            <div class="h-1.5 w-full bg-primary-container"></div>
+            <div class="p-8 md:p-12 text-center">
+                <div class="w-20 h-20 bg-red-600/10 rounded-full flex items-center justify-center mx-auto mb-8">
+                    <span class="material-symbols-outlined text-red-600 text-4xl" style="font-variation-settings: 'FILL' 1;">delete_forever</span>
+                </div>
+                <h2 class="font-headline-lg text-white mb-4">Remove Movie?</h2>
+                <p class="font-body-lg text-zinc-400 mb-10 leading-relaxed">
+                    Are you sure you want to delete <span id="deleteMovieName" class="text-white font-semibold">"Inception"</span>? This action cannot be undone.
+                </p>
+                <div class="flex flex-col gap-4">
+                    <button id="confirmDeleteBtn" class="w-full py-4 bg-primary-container hover:bg-red-700 text-white font-label-md uppercase tracking-widest rounded-lg transition-all duration-300 active:scale-95 shadow-lg shadow-red-900/20">
+                        Delete
+                    </button>
+                    <button id="cancelDeleteBtn" class="w-full py-4 border border-zinc-800 hover:bg-white/5 text-zinc-300 font-label-md uppercase tracking-widest rounded-lg transition-all duration-300" onclick="closeModal(document.getElementById('confirmModal'))">
+                        Keep Movie
+                    </button>
+                </div>
+            </div>
+            <div class="px-8 py-4 bg-black/40 border-t border-white/5 text-center">
+                <span class="font-label-md text-[10px] text-zinc-600 uppercase tracking-tighter">ID: CIN-ARCHIVE</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MOVIE DETAIL MODAL -->
+    <div id="detailModal" class="hidden-modal fixed inset-0 z-[70] flex items-center justify-center px-4">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-xl" onclick="closeModal(document.getElementById('detailModal'))"></div>
+        <div class="relative w-full max-w-4xl glass-panel rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+            <div class="w-full md:w-2/5 aspect-[2/3] md:aspect-auto relative bg-zinc-900">
+                <img id="detailImage" class="w-full h-full object-cover" src="" alt="Movie Poster">
+                <div class="absolute top-6 left-6">
+                    <span id="detailRating" class="bg-primary-container text-white font-black px-3 py-1.5 rounded-lg text-sm shadow-xl"></span>
+                </div>
+            </div>
+            <div class="p-8 md:p-12 flex-1 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h2 id="detailTitle" class="text-4xl md:text-5xl font-black text-white mb-2 leading-tight"></h2>
+                            <p id="detailSubtitle" class="text-zinc-500 font-label-md uppercase tracking-widest text-sm"></p>
+                        </div>
+                        <button onclick="closeModal(document.getElementById('detailModal'))" class="material-symbols-outlined text-zinc-500 hover:text-white transition-colors">close</button>
+                    </div>
+                    <div class="flex gap-3 mb-8">
+                        <span id="detailGenre" class="bg-white/5 border border-white/10 text-zinc-300 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide"></span>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-[10px] uppercase font-black tracking-[0.2em] text-red-600 mb-2">The Vision</h3>
+                            <p id="detailDescription" class="text-zinc-400 text-lg leading-relaxed font-body-lg"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 flex gap-4">
+                    <button id="detailEditBtn" class="flex-1 bg-white/5 hover:bg-white/10 text-white py-4 rounded-xl font-bold transition-all flex items-center justify-center gap-2 border border-white/5">
+                        <span class="material-symbols-outlined text-xl">edit_note</span> Edit Archive
+                    </button>
+                    <button onclick="closeModal(document.getElementById('detailModal'))" class="flex-1 bg-primary-container text-white py-4 rounded-xl font-bold hover:scale-105 active:scale-95 transition-all shadow-lg shadow-red-600/20">
+                        Close Detail
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="fixed bottom-0 left-0 w-full h-16 flex justify-around items-center px-4 md:hidden bg-zinc-950/80 backdrop-blur-2xl border-t border-white/5 z-50">
+        <button class="flex flex-col items-center justify-center text-red-600 scale-110">
+            <span class="material-symbols-outlined">movie</span>
+            <span class="font-be-vietnam-pro text-[10px] font-bold uppercase mt-1">Home</span>
+        </button>
+        <button class="flex flex-col items-center justify-center text-zinc-500">
+            <span class="material-symbols-outlined">shelves</span>
+            <span class="font-be-vietnam-pro text-[10px] font-bold uppercase mt-1">Vault</span>
+        </button>
+        <button class="flex flex-col items-center justify-center text-zinc-500">
+            <span class="material-symbols-outlined">leaderboard</span>
+            <span class="font-be-vietnam-pro text-[10px] font-bold uppercase mt-1">Analytics</span>
+        </button>
+        <button class="flex flex-col items-center justify-center text-zinc-500">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-be-vietnam-pro text-[10px] font-bold uppercase mt-1">Settings</span>
+        </button>
+    </nav>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

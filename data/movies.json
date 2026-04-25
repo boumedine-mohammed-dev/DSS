@@ -1,0 +1,144 @@
+{
+  "movies": [
+    {
+      "title": "The Walking Dead",
+      "year": 2010,
+      "director": "Frank Darabont",
+      "genre": "Horror / Drama",
+      "rating": 8.2,
+      "description": "A group of survivors navigate a world overrun by zombies, struggling to stay alive and maintain their humanity.",
+      "image": "https://image.tmdb.org/t/p/w500/reKs8y4mPwPkZG99ZpbKRhBPKsX.jpg",
+      "id": "1001"
+    },
+    {
+      "title": "The 100",
+      "year": 2014,
+      "director": "Jason Rothenberg",
+      "genre": "Action",
+      "rating": 7.6,
+      "description": "Set 97 years after a nuclear apocalypse, a group of survivors return to Earth to determine if it is habitable.",
+      "image": "https://image.tmdb.org/t/p/w500/wcaDIAG1QdXQLRaj4vC1EFdBT2.jpg",
+      "id": "1002"
+    },
+    {
+      "title": "Game of Thrones",
+      "year": 2011,
+      "director": "David Benioff & D. B. Weiss",
+      "genre": "Drama",
+      "rating": 9.2,
+      "description": "Noble families fight for control over the lands of Westeros, while an ancient enemy returns.",
+      "image": "https://image.tmdb.org/t/p/w500/u3bZgnGQ9T01sWNhyveQz0wH0Hl.jpg",
+      "id": "1003"
+    },
+    {
+      "title": "Prison Break",
+      "year": 2005,
+      "director": "Paul Scheuring",
+      "genre": "Crime / Drama",
+      "rating": 8.3,
+      "description": "A man deliberately gets imprisoned to help his brother escape death row.",
+      "image": "https://image.tmdb.org/t/p/w500/5E1BhkCgjLBlqx557Z5yzcN0i88.jpg",
+      "id": "1004"
+    },
+    {
+      "title": "Breaking Badrtgtg",
+      "year": 2008,
+      "director": "Vince Gilligan",
+      "genre": "Thriller",
+      "rating": 9.5,
+      "description": "A chemistry teacher turned methamphetamine producer partners with a former student.",
+      "image": "https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg",
+      "id": "1006"
+    },
+    {
+      "title": "Fight Club",
+      "year": 1999,
+      "director": "David Fincher",
+      "genre": "Drama",
+      "rating": 9,
+      "description": "A rewatch confirmed it still holds up as Fincher's best work.",
+      "image": "https://image.tmdb.org/t/p/w500/bptfVGEQuv6vDTIMVCHjJ9Dz8PX.jpg",
+      "id": "3001"
+    },
+    {
+      "title": "La La Land",
+      "year": 2016,
+      "director": "Damien Chazelle",
+      "genre": "Sci-Fi",
+      "rating": 8,
+      "description": "Magical on multiple rewatches.",
+      "image": "https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
+      "id": "3003"
+    },
+    {
+      "title": "Superman",
+      "year": 1978,
+      "director": "Richard Donner",
+      "genre": "Action",
+      "rating": 8,
+      "description": "Still feels magical.",
+      "image": "https://image.tmdb.org/t/p/w500/d7px1FQxW4tngdACVRsCSaZq0Xl.jpg",
+      "id": "3005"
+    },
+    {
+      "title": "Logan",
+      "year": 2017,
+      "director": "James Mangold",
+      "genre": "Action",
+      "rating": 7.8,
+      "description": "Starts strong but loses momentum.",
+      "image": "https://image.tmdb.org/t/p/w500/fnbjcRDYn6YviCcePDnGdyAkYsB.jpg",
+      "id": "3008"
+    },
+    {
+      "title": "The Matrix",
+      "year": 1999,
+      "director": "The Wachowskis",
+      "genre": "Sci-Fi",
+      "rating": 8.7,
+      "description": "Still holds up incredibly well.",
+      "image": "https://image.tmdb.org/t/p/w500/aOIuZAjPaRIE6CMzbazvcHuHXDc.jpg",
+      "id": "3011"
+    },
+    {
+      "title": "Wonder Woman",
+      "year": 2017,
+      "director": "Patty Jenkins",
+      "genre": "Action",
+      "rating": 7.5,
+      "description": "A messy but entertaining film.",
+      "image": "https://image.tmdb.org/t/p/w500/gfJGlDaHuWimErCr5Ql0I8x9QSy.jpg",
+      "id": "3012"
+    },
+    {
+      "title": "The Godfather",
+      "year": 1972,
+      "director": "Francis Ford Coppola",
+      "genre": "Crime",
+      "rating": 9.2,
+      "description": "Close to perfect filmmaking.",
+      "image": "https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+      "id": "3013"
+    },
+    {
+      "title": "The Godfather: Part II",
+      "year": 1974,
+      "director": "Francis Ford Coppola",
+      "genre": "Crime",
+      "rating": 9.3,
+      "description": "Even closer to perfection.",
+      "image": "https://image.tmdb.org/t/p/w500/hek3koDUyRQk7FIhPXsa6mT2Zc3.jpg",
+      "id": "3014"
+    },
+    {
+      "title": "Blade Runner 2049",
+      "year": 2017,
+      "director": "Denis Villeneuve",
+      "genre": "Sci-Fi",
+      "rating": 8.4,
+      "description": "Visually stunning and deep.",
+      "image": "https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
+      "id": "3015"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://filmography.app/schemas/movies.schema.json",
+  "title": "Filmography",
+  "description": "Schema for validating the movies database",
+  "type": "object",
+  "required": [
+    "movies"
+  ],
+  "properties": {
+    "movies": {
+      "type": "array",
+      "description": "Array of movie objects",
+      "items": {
+        "$ref": "#/definitions/movie"
+      }
+    }
+  },
+  "definitions": {
+    "movie": {
+      "type": "object",
+      "title": "Movie",
+      "description": "A single movie entry",
+      "required": [
+        "id",
+        "title",
+        "year",
+        "director",
+        "genre",
+        "rating"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the movie",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the movie",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "year": {
+          "type": "integer",
+          "description": "The year the movie was released",
+          "minimum": 1888,
+          "maximum": 2100
+        },
+        "director": {
+          "type": "string",
+          "description": "Full name of the movie director",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "genre": {
+          "type": "string",
+          "description": "The primary genre of the movie",
+          "enum": [
+            "Action",
+            "Adventure",
+            "Animation",
+            "Comedy",
+            "Crime",
+            "Documentary",
+            "Drama",
+            "Fantasy",
+            "Horror",
+            "Mystery",
+            "Romance",
+            "Sci-Fi",
+            "Thriller",
+            "Western"
+          ]
+        },
+        "rating": {
+          "type": "number",
+          "description": "Movie rating out of 10",
+          "minimum": 0,
+          "maximum": 10,
+          "multipleOf": 0.1
+        },
+        "image": {
+          "type": "string",
+          "description": "URL of the movie poster image",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string",
+          "description": "Brief synopsis or description of the movie",
+          "maxLength": 1000
+        }
+      }
+    }
+  }
+}
